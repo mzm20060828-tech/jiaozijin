@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../../restart-on-reload.js" data-play-session></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交子金 · 序章</title>
+  <script>
+    if (new URLSearchParams(location.search).get('arrival') === '1') {
+      document.documentElement.classList.add('archive-arrival');
+    }
+  </script>
+  <link rel="stylesheet" href="../../ui/typography.css">
+  <link rel="stylesheet" href="style.css?v=interaction-audio">
+  <link rel="stylesheet" href="../../ui/interaction-halo.css">
+  <link rel="stylesheet" href="../../ui/game-buttons.css?v=button-glow">
+</head>
+<body>
+  <svg class="palette-filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="archive-palette" color-interpolation-filters="sRGB">
+        <!-- Use the source colors to isolate the green cover and pink backdrop from the gold trim. -->
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -18 15 -5.7 0 -0.294" result="coverMask"/>
+        <feColorMatrix in="SourceGraphic" values="0 1.7 0 0 0.013  0.68 0.036 0 0 0  0.52 0 0.026 0 0  0 0 0 1 0" result="redCover"/>
+        <feComposite in="redCover" in2="coverMask" operator="in" result="cover"/>
+        <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.24 -11.2 14 0 -0.98" result="backdropMask"/>
+        <feColorMatrix in="SourceGraphic" values="0.095 0 -0.12 0 0.007  0.21 0.18 -0.14 0 0.002  0.115 0.10 0.021 0 0  0 0 0 1 0" result="tealBackdrop"/>
+        <feComposite in="tealBackdrop" in2="backdropMask" operator="in" result="backdrop"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="cover"/>
+          <feMergeNode in="backdrop"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <main>
+    <div class="stage">
+      <canvas width="1675" height="939" aria-label="朱红档案袋与证据照片"></canvas>
+      <button class="rope" type="button" aria-label="向右拖动绳结解开档案袋" disabled></button>
+      <button class="cover" type="button" aria-label="向左拖动封面翻开档案袋" hidden></button>
+      <div class="evidence" hidden>
+        <button class="start-game" type="button" aria-label="開始遊戲" aria-haspopup="dialog" hidden>
+          <img src="assets/start-lettering.png" alt="" width="188" height="691" draggable="false">
+        </button>
+        <button id="resume-game" class="archive-tab archive-tab-resume" type="button" disabled>繼續遊戲</button>
+        <button id="open-saves" class="archive-tab archive-tab-saves" type="button" aria-label="存档与回看" aria-haspopup="dialog">存檔</button>
+        <a class="archive-tab archive-tab-clues" href="../../线索板/线索板/index.html?campaign=1&amp;origin=home" aria-label="档案袋">檔案袋</a>
+      </div>
+    </div>
+    <footer>
+      <span id="hint" class="visually-hidden" role="status">正在载入档案</span>
+      <button id="reset" type="button" disabled>重新合上</button>
+    </footer>
+  </main>
+  <dialog class="save-menu" data-button-theme="archive" aria-labelledby="save-title">
+    <header><h1 id="save-title">存档与回看</h1><form method="dialog"><button class="game-button" aria-label="关闭存档">关闭</button></form></header>
+    <section aria-labelledby="save-slots-title">
+      <h2 id="save-slots-title">存档</h2>
+      <div id="save-slots"></div>
+      <p id="save-status" role="status"></p>
+    </section>
+    <section aria-labelledby="replay-title">
+      <h2 id="replay-title">剧情回看</h2>
+      <div id="replay-chapters"></div>
+    </section>
+  </dialog>
+  <dialog class="opening-scene" data-button-theme="story" aria-label="交子金序章">
+    <div class="opening-scene-art" tabindex="-1">
+      <img class="opening-scene-image" alt="" draggable="false" hidden>
+      <img class="opening-scene-outgoing" alt="" draggable="false" hidden>
+      <img class="opening-portrait opening-portrait-left" alt="" draggable="false" hidden>
+      <img class="opening-portrait opening-portrait-right" alt="" draggable="false" hidden>
+      <p class="opening-intertitle" aria-live="polite" hidden></p>
+      <div class="opening-dialogue-panel" hidden>
+        <div class="opening-dialogue-name">
+          <span class="opening-speaker"></span>
+        </div>
+        <p class="opening-dialogue-text" aria-hidden="true"></p>
+        <p class="opening-dialogue-announcement visually-hidden" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <figure class="opening-prop" hidden>
+        <div class="opening-prop-art"></div>
+        <figcaption id="opening-prop-label"></figcaption>
+      </figure>
+      <section class="counterfeit-examination" aria-label="验看掉色的十元假钞" tabindex="-1" hidden>
+        <img class="counterfeit-closeup" src="assets/story/red-note.webp" alt="放大的十元假钞" draggable="false">
+        <div class="counterfeit-hand" aria-hidden="true">
+          <div class="counterfeit-hand-turn">
+            <svg class="counterfeit-hand-down" viewBox="0 0 445 560">
+              <defs>
+                <filter id="counterfeit-hand-cutout" color-interpolation-filters="sRGB">
+                  <feColorMatrix result="neutralGlove" values=".21 .72 .07 0 0  .21 .72 .07 0 0  .21 .72 .07 0 0  -1.33 -4.47 -.45 0 3.62"/>
+                  <feMorphology in="neutralGlove" operator="erode" radius="1.3" result="cleanEdge"/>
+                  <feComposite in="neutralGlove" in2="cleanEdge" operator="in"/>
+                </filter>
+                <clipPath id="counterfeit-hand-down-crop"><rect x="218" width="227" height="560"/></clipPath>
+              </defs>
+              <g clip-path="url(#counterfeit-hand-down-crop)">
+                <image href="assets/story/inspection-hands.png" width="1024" height="1024"
+                  transform="matrix(0 -1 1 0 41 638)" filter="url(#counterfeit-hand-cutout)"/>
+              </g>
+            </svg>
+            <svg class="counterfeit-hand-up" viewBox="0 0 445 560">
+              <defs>
+                <clipPath id="counterfeit-hand-up-crop"><rect x="7" y="12" width="418" height="476"/></clipPath>
+                <radialGradient id="counterfeit-red-ink">
+                  <stop stop-color="#a63c36"/>
+                  <stop offset=".69" stop-color="#7a2427" stop-opacity=".88"/>
+                  <stop offset="1" stop-color="#611d21" stop-opacity=".1"/>
+                </radialGradient>
+              </defs>
+              <g clip-path="url(#counterfeit-hand-up-crop)">
+                <image href="assets/story/inspection-hands.png" width="1024" height="1024"
+                  transform="translate(-52 -524)" filter="url(#counterfeit-hand-cutout)"/>
+              </g>
+              <path fill="url(#counterfeit-red-ink)" d="M243 47c4-7 11-9 16-3l4 7-2 10 4 5-5 10-3 8-6-3-4-8-6-8 2-8z"/>
+              <path fill="#9b3a32" opacity=".68" d="m245 55 5-4 6 2-2 5-5 4-4-2zm9 11 6-2 1 4-5 5-3-3zm-10 4 3 3-1 4-3-3z"/>
+            </svg>
+          </div>
+        </div>
+        <p class="counterfeit-finding" role="status" hidden>食指上沾了一抹暗红色的油墨。</p>
+        <button class="counterfeit-continue game-button" type="button" hidden>继续</button>
+      </section>
+      <div class="opening-rumors" aria-live="polite" hidden></div>
+      <section class="opening-choice" data-button-theme="paper" aria-labelledby="opening-choice-prompt" hidden>
+        <div class="opening-choice-paper">
+          <div class="opening-choice-heading">
+            <p id="opening-choice-prompt"></p>
+            <output class="opening-choice-clock" aria-label="剩余时间" hidden></output>
+          </div>
+          <button type="button" class="game-button" data-answer="a"></button>
+          <button type="button" class="game-button" data-answer="b"></button>
+          <p class="opening-choice-feedback" role="status"></p>
+        </div>
+      </section>
+      <section class="opening-burn" aria-labelledby="burn-prompt" hidden>
+        <p id="burn-prompt" role="status"></p>
+        <audio class="burn-audio" src="assets/story/furnace-crackle.wav" preload="auto"></audio>
+        <button type="button" class="burn-slip" aria-label="晕染红墨的十元假钞，两张" hidden>
+          <img src="assets/story/red-note.webp" alt="" draggable="false" loading="lazy">
+          <span>晕染红墨的十元假钞 ×2</span>
+        </button>
+        <figure class="burn-furnace">
+          <img src="assets/story/paper-furnace.webp" alt="青砖化纸炉" draggable="false" loading="lazy">
+          <button type="button" class="burn-target" aria-label="将假钞投入炉口" disabled>
+            <span class="interaction-halo" aria-hidden="true"></span>
+          </button>
+        </figure>
+      </section>
+      <iframe class="opening-inspection" title="验钞小游戏" hidden></iframe>
+      <iframe class="opening-finale" title="结尾卷宗" hidden></iframe>
+      <section class="opening-deposit" aria-label="证物入档" tabindex="-1" hidden>
+        <iframe title="档案袋中的证物" inert></iframe>
+      </section>
+      <button class="opening-scene-next" type="button" hidden></button>
+      <div class="opening-scene-controls">
+        <form method="dialog" class="opening-scene-nav">
+          <button class="game-button" type="submit">返回档案</button>
+        </form>
+        <button class="opening-scene-history game-button" type="button" aria-haspopup="dialog" aria-controls="opening-history">剧情回顾</button>
+      </div>
+      <nav class="opening-scene-tools" aria-label="剧情菜单">
+        <button class="opening-scene-save game-button" type="button" aria-haspopup="dialog">存档</button>
+        <a class="opening-scene-archive game-button" href="../../线索板/线索板/index.html?campaign=1&amp;origin=story">档案袋</a>
+      </nav>
+    </div>
+  </dialog>
+  <dialog id="opening-history" class="opening-history" data-button-theme="story" aria-labelledby="opening-history-title">
+    <header>
+      <h2 id="opening-history-title">剧情回顾</h2>
+      <form method="dialog"><button class="game-button" type="submit">关闭</button></form>
+    </header>
+    <ol class="opening-history-lines" aria-label="已读剧情" tabindex="0"></ol>
+  </dialog>
+  <script src="scene-motion.js"></script>
+  <script src="case-progress.js?v=evidence-awards"></script>
+  <script src="../../ui/soundtrack-bridge.js"></script>
+  <script src="later-chapters.js?v=customs-check"></script>
+  <script src="prologue.js?v=light-stroke"></script>
+  <script src="app.js?v=interaction-audio"></script>
+</body>
+</html>

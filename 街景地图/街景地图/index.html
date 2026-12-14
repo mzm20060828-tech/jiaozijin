@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../../restart-on-reload.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交子金 · 街景地图</title>
+  <link rel="stylesheet" href="../../ui/typography.css">
+  <link rel="stylesheet" href="style.css?v=map-gestures">
+  <link rel="stylesheet" href="../../ui/interaction-halo.css">
+  <link rel="stylesheet" href="../../ui/game-buttons.css?v=scene-palettes">
+  <script src="../../档案袋动效-翻页版/档案袋动效-翻页版/scene-motion.js" defer></script>
+  <script src="../../档案袋动效-翻页版/档案袋动效-翻页版/case-progress.js?v=pocket-watch" defer></script>
+  <script src="app.js?v=map-gestures" defer></script>
+</head>
+<body data-button-theme="map">
+  <main>
+    <nav class="map-topbar" aria-label="游戏菜单">
+      <a id="map-home" class="game-button" href="../../档案袋动效-翻页版/档案袋动效-翻页版/index.html">← 回首页</a>
+      <a id="map-archive" class="game-button" href="../../线索板/线索板/index.html?campaign=1&amp;origin=map">档案袋</a>
+    </nav>
+    <section class="map" aria-label="民国街景">
+      <div class="viewport" id="viewport" role="region" aria-label="街景，可拖动，或按 A、D 和左右方向键浏览" tabindex="0">
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="frieze" aria-hidden="true"></div>
+    </section>
+    <nav class="map-actions" aria-label="剧情选择">
+      <a class="map-chapter game-button" href="../../档案袋动效-翻页版/档案袋动效-翻页版/index.html?chapter=1">次日</a>
+      <p class="map-objective" hidden></p>
+    </nav>
+  </main>
+  <dialog class="interior" id="interior" data-button-theme="story" aria-label="室内场景">
+    <div class="interior-art" id="interior-art">
+      <img class="interior-image" id="interior-image" alt="" draggable="false">
+    </div>
+    <button class="interior-back game-button" id="interior-back" type="button" autofocus>← 返回街景</button>
+    <nav class="teahouse-actions" id="teahouse-actions" aria-label="茶馆小游戏" hidden>
+      <button class="game-button" type="button" data-teahouse-game="shop">掌柜找零</button>
+      <button class="game-button" type="button" data-teahouse-game="collection">茶馆藏钞 · 抽卡</button>
+    </nav>
+    <iframe class="teahouse-game" id="teahouse-game" title="茶馆小游戏" hidden></iframe>
+    <p class="interior-error" id="interior-error" role="status" hidden>室内画面暂时无法载入</p>
+  </dialog>
+</body>
+</html>
