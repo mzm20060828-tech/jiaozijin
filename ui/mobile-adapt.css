@@ -1,0 +1,114 @@
+/* Mobile fullscreen landscape & safe-area adaptation (Web equivalent of Android sensorLandscape + DisplayCutout) */
+html, body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-landscape-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 24px;
+  background: radial-gradient(circle at 50% 42%, rgba(28, 44, 36, 0.96), rgba(9, 18, 15, 0.98) 78%);
+  color: #f4e6ca;
+  text-align: center;
+  font-family: "Huiwen", "Microsoft YaHei", system-ui, sans-serif;
+  backdrop-filter: blur(8px);
+}
+.mobile-landscape-prompt.is-visible {
+  display: flex;
+}
+.mobile-landscape-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 1px solid rgba(218, 184, 121, 0.45);
+  background: rgba(20, 32, 26, 0.85);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 28px rgba(218, 184, 121, 0.16);
+}
+.mobile-landscape-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke: #e7c88a;
+  fill: none;
+  stroke-width: 1.8;
+  animation: jzj-rotate-hint 2.4s ease-in-out infinite;
+}
+@keyframes jzj-rotate-hint {
+  0%, 15% { transform: rotate(0deg); }
+  45%, 70% { transform: rotate(-90deg); }
+  90%, 100% { transform: rotate(0deg); }
+}
+.mobile-landscape-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #faeccb;
+}
+.mobile-landscape-desc {
+  margin: 0;
+  max-width: 280px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #cbbda1;
+}
+.mobile-landscape-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(240px, 80vw);
+  margin-top: 4px;
+}
+.mobile-landscape-btn {
+  appearance: none;
+  border: 1px solid #d4ae6d;
+  background: linear-gradient(180deg, #6d2219, #4e140e);
+  color: #fff2d6;
+  padding: 11px 18px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+.mobile-landscape-btn.secondary {
+  background: rgba(25, 38, 31, 0.72);
+  border-color: rgba(201, 173, 120, 0.45);
+  color: #d8c8a8;
+  font-size: 13px;
+  padding: 9px 16px;
+}
+
+/* Subtle fullscreen helper button for mobile browsers */
+.mobile-fs-toggle {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  z-index: 9990;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(212, 174, 109, 0.55);
+  background: rgba(16, 26, 21, 0.78);
+  color: #f3e4c3;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  .mobile-fs-toggle.is-available {
+    display: inline-flex;
+  }
+}

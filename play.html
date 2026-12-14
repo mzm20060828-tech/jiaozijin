@@ -2,12 +2,24 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#091615">
   <title>点纸成金</title>
+  <link rel="stylesheet" href="ui/mobile-adapt.css">
   <script src="restart-on-reload.js"></script>
+  <script src="ui/mobile-adapt.js" defer></script>
   <script src="ui/play-session.js" defer></script>
   <style>
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #091615; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100svh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #091615;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
