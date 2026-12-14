@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <script src="../../restart-on-reload.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b0b">
+  <title>交子 · 線索板</title>
+  <link rel="stylesheet" href="../../ui/typography.css">
+  <link rel="stylesheet" href="style.css?v=clue-memo">
+  <link rel="stylesheet" href="../../ui/interaction-halo.css">
+  <link rel="stylesheet" href="../../ui/game-buttons.css?v=button-breathe">
+  <script src="../../档案袋动效-翻页版/档案袋动效-翻页版/case-progress.js?v=item-chime" defer></script>
+  <script src="app.js?v=translated-evidence" defer></script>
+</head>
+<body data-button-theme="archive">
+  <main class="caseboard" aria-label="交子線索板">
+    <header class="desk-bar">
+      <nav class="desk-nav" aria-label="頁面操作">
+        <a class="bar-button archive-return game-button" href="../../档案袋动效-翻页版/档案袋动效-翻页版/index.html" hidden>← 返回</a>
+        <button class="bar-button expand game-button game-button--compact" type="button" aria-label="全螢幕" title="全螢幕"><span aria-hidden="true"></span></button>
+      </nav>
+      <div class="case-counts" aria-label="線索進度">
+        <div><span>線索</span><b id="evidence-total">00</b></div>
+        <div><span>已查閱</span><b id="evidence-seen">00</b></div>
+      </div>
+    </header>
+
+    <section class="board" aria-label="黑板上的線索">
+      <div class="board-surface" aria-hidden="true"></div>
+      <div class="chalk-index" aria-hidden="true"><span>交子</span><b>調查卷</b></div>
+      <div class="folio-leaf">
+        <div class="folio-shadow" aria-hidden="true"></div>
+        <div class="loose-sheet" aria-hidden="true"></div>
+        <p class="file-slip" aria-hidden="true"><span>巡查簿</span><b>街市票據</b></p>
+        <p class="narrow-slip" aria-hidden="true"><b>待核</b><span>商號<br>戶籍<br>去向</span></p>
+        <span id="index-pin" class="pin-point paper-pin" aria-hidden="true"></span>
+        <span id="margin-pin" class="pin-point paper-pin" aria-hidden="true"></span>
+        <div class="cards" id="clues"></div>
+        <canvas id="threads" aria-hidden="true"></canvas>
+      </div>
+      <div class="pocket-watch" role="group" aria-label="西洋怀表" hidden>
+        <div class="pocket-watch-face" aria-hidden="true">
+          <img src="assets/pocket-watch/body.webp" alt="" draggable="false">
+          <img class="watch-hour" src="assets/pocket-watch/hour.webp" alt="" draggable="false">
+          <img class="watch-minute" src="assets/pocket-watch/minute.webp" alt="" draggable="false">
+          <img class="watch-second" src="assets/pocket-watch/second.webp" alt="" draggable="false">
+        </div>
+        <output aria-label="外滩平潮剩余时间" aria-live="off" hidden></output>
+      </div>
+      <img class="board-clip clip-top" src="assets/clip.png" alt="">
+      <img class="board-clip clip-side" src="assets/clip.png" alt="">
+      <img class="board-clip clip-bottom" src="assets/clip.png" alt="">
+    </section>
+    <nav class="folio-pages" aria-label="檔案翻頁" hidden>
+      <button id="folio-prev" class="game-button" type="button">‹ 上一頁</button>
+      <output id="folio-position" aria-live="polite"></output>
+      <button id="folio-next" class="game-button" type="button">下一頁 ›</button>
+    </nav>
+
+    <aside class="inspector" aria-labelledby="detail-title">
+      <div class="inspector-paper" aria-hidden="true"></div>
+      <div class="detail-stack" aria-hidden="true">
+        <div class="detail-sheet sheet-a"></div>
+        <div class="detail-sheet sheet-b"></div>
+        <figure class="detail-photo">
+          <img id="detail-image" alt="">
+        </figure>
+        <div class="detail-cord"></div>
+      </div>
+      <div class="detail-info">
+        <h1 id="detail-title"></h1>
+        <p class="detail-type" id="detail-type"></p>
+        <p class="detail-description" id="detail-description" aria-live="polite"></p>
+        <ul class="detail-clues" aria-label="關聯線索" hidden></ul>
+      </div>
+      <button class="investigate game-button" type="button" aria-haspopup="dialog">調查</button>
+      <button class="investigate take-furnace-note game-button game-button--breathing" type="button" hidden>取出假钞</button>
+    </aside>
+  </main>
+  <dialog class="inspection" id="inspection" aria-labelledby="inspection-title">
+    <form method="dialog"><button class="inspection-close game-button game-button--compact" aria-label="關閉線索大圖">×</button></form>
+    <h2 id="inspection-title"></h2>
+    <img id="inspection-image" alt="">
+    <p id="inspection-description"></p>
+    <section id="related-evidence" aria-label="關聯線索" hidden></section>
+  </dialog>
+</body>
+</html>

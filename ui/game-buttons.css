@@ -1,0 +1,93 @@
+[data-button-theme="home"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#home');
+  --button-ink: #fff0cc;
+  --button-focus: #efd48d;
+}
+[data-button-theme="story"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#story');
+  --button-ink: #fff0d3;
+  --button-focus: #dfbd81;
+}
+[data-button-theme="paper"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#paper');
+  --button-ink: #43271d;
+  --button-focus: #7b482a;
+}
+[data-button-theme="inspection"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#inspection');
+  --button-ink: #502e20;
+  --button-focus: #c29150;
+}
+[data-button-theme="map"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#map');
+  --button-ink: #f2f0df;
+  --button-focus: #c9cfb2;
+}
+[data-button-theme="archive"] {
+  --button-image: url('button-frame.svg?v=scene-palettes#archive');
+  --button-ink: #f8e6d6;
+  --button-focus: #e0ab8f;
+}
+:where(.game-button) {
+  --button-sides: 18px;
+  --button-rails: 6px;
+}
+.game-button {
+  border: 0 solid transparent;
+  border-image: var(--button-image, url('button-frame.svg')) 38 153 fill / var(--button-rails) var(--button-sides);
+  padding: var(--button-padding-block, .42em) var(--button-padding-inline, calc(var(--button-sides) + .26em));
+  color: var(--button-ink, #392620);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  text-shadow: none;
+}
+.game-button--compact { --button-sides: 10px; --button-rails: 4px; --button-padding-inline: .55em; }
+.game-button:not(:disabled):hover { filter: brightness(1.08); }
+.game-button:not(:disabled):active, .game-button[aria-pressed="true"] { filter: sepia(.22) brightness(.91); }
+.game-button:disabled { filter: grayscale(.65) brightness(.74); opacity: .94; cursor: default; }
+.game-button:focus-visible { outline: 2px solid var(--button-focus, #b97a40); outline-offset: 2px; }
+.game-button--breathing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid transparent;
+  border-image: var(--button-image) 38 153 / var(--button-rails) var(--button-sides);
+  filter: brightness(1.45) drop-shadow(0 0 5px #f4b87c) drop-shadow(0 0 9px #f4b87c60);
+  opacity: .2;
+  animation: game-button-breathe 3.2s ease-in-out infinite;
+}
+@keyframes game-button-breathe {
+  50% { opacity: .72; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-button--breathing::after { animation: none; opacity: .36; }
+}
+.game-button--vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  container-type: size;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border-image: none;
+}
+.game-button--vertical::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  border: 0 solid transparent;
+  border-image: var(--button-image, url('button-frame.svg')) 38 153 fill / var(--button-rails) var(--button-sides);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (forced-colors: active) {
+  .game-button { border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
+  .game-button--vertical::before { display: none; }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../restart-on-reload.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通商银行 · 验钞</title>
+  <link rel="stylesheet" href="../ui/typography.css">
+  <link rel="stylesheet" href="style.css?v=inspection-layout">
+  <link rel="stylesheet" href="../ui/game-buttons.css?v=scene-palettes">
+  <script src="app.js?v=inspection-layout" defer></script>
+</head>
+<body data-button-theme="inspection">
+  <div class="viewport">
+    <main class="desk" aria-labelledby="title">
+      <canvas id="surface" width="1672" height="941" aria-hidden="true"></canvas>
+      <h1 id="title">验钞</h1>
+
+      <aside class="ledger" aria-labelledby="ledger-title">
+        <h2 id="ledger-title">疑点清单</h2>
+        <p id="count">已找到 0／3 处</p>
+        <ol id="findings"></ol>
+      </aside>
+
+      <section class="specimen-heading">
+        <h2>银行留样</h2>
+        <p>中国通商银行 · 光绪二十四年 · 拾两</p>
+      </section>
+      <section class="review-heading">
+        <h2>送检票券</h2>
+        <p>中国通商银行 · 光绪二十四年 · 拾两</p>
+      </section>
+      <button class="note note-reference" aria-label="在银行留样上定位放大镜" type="button" disabled></button>
+      <button class="note note-review" aria-label="在送检票券上定位放大镜" type="button" disabled></button>
+      <div id="marks" aria-hidden="true"></div>
+
+      <p id="message" role="status">正在准备票券…</p>
+
+      <div class="actions">
+        <button id="record" class="game-button" type="button" disabled>记录疑点</button>
+        <button id="submit" class="game-button" type="button" disabled>提交查验</button>
+        <button id="reset" class="game-button" type="button" disabled>重新查验</button>
+      </div>
+      <button id="lens" type="button" aria-label="放大镜。拖动镜框或用方向键移动，按 C 同处对照，按 Esc 收镜，按空格键记录。" aria-keyshortcuts="C Escape" title="C 同处对照 · Esc 收镜" hidden>
+        <canvas id="glass" width="200" height="200" aria-hidden="true"></canvas>
+        <span class="lens-crosshair" aria-hidden="true"></span>
+      </button>
+    </main>
+  </div>
+  <dialog id="verdict" aria-labelledby="verdict-title" aria-describedby="verdict-result">
+    <canvas id="verdict-paper" width="560" height="320" aria-hidden="true"></canvas>
+    <div class="verdict-content">
+      <h2 id="verdict-title">查验完毕</h2>
+      <p id="verdict-result">此钞为假钞</p>
+      <form method="dialog">
+        <button class="game-button" type="submit">返回清单</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

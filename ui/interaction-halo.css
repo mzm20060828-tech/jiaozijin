@@ -1,0 +1,28 @@
+.interaction-halo {
+  position: absolute;
+  z-index: 1;
+  inset: var(--halo-inset, 0);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.interaction-halo::before, .interaction-halo::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  animation: interaction-halo-breathe 2.4s ease-in-out infinite;
+}
+.interaction-halo::before {
+  inset: 12%;
+  border: 2px solid #ffe6a1;
+  background: radial-gradient(circle, #ffcf602b, #261a0c4d 56%, #ecc77266);
+  box-shadow: 0 0 8px #ffda7d, 0 0 19px #f0a835a8, inset 0 0 9px #f0bd5094;
+}
+.interaction-halo::after { inset: 2%; border: 1px solid #ffe4a1; }
+@keyframes interaction-halo-breathe {
+  0%, 100% { opacity: .6; transform: scale(.64); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interaction-halo::before, .interaction-halo::after { animation: none; }
+}

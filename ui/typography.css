@@ -1,0 +1,20 @@
+@font-face {
+  font-family: 'Jiaozi Qiji';
+  src: url('fonts/qiji-display.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jiaozi Huiwen';
+  src: url('fonts/huiwen-mincho.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --font-text: 'Jiaozi Huiwen', 'Huiwen-mincho', 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif;
+  --font-title: 'Jiaozi Qiji', 'QIJIC', var(--font-text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
