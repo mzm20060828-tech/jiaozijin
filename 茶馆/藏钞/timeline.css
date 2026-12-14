@@ -1,0 +1,258 @@
+@font-face {
+  font-family: "Timeline Huiwen";
+  src: local("Huiwen-mincho"), local("汇文明朝体"), url("assets/huiwen-mincho.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #120f0e;
+  --strip: #191311;
+  --paper: #f0dfc7;
+  --muted: #c5ac94;
+  --red: #cc493f;
+  --rule: #56352c;
+  --mat: #e9d8bb;
+  --font: "Timeline Huiwen", "Songti SC", SimSun, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 16px/1.55 var(--font); }
+h1, h2, p, figure { margin: 0; }
+button, input { font: inherit; }
+button, a { color: inherit; -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), input[type="range"] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+
+.timeline {
+  --edge: clamp(18px, 4.9vw, 74px);
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vh, 43px) 0 28px;
+}
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-inline: var(--edge);
+  padding: 4px 0 17px;
+  border-bottom: 1px solid var(--rule);
+}
+.timeline-header h1 { font: clamp(40px, 5.8vw, 82px)/.95 var(--font); letter-spacing: .09em; }
+.timeline-header p { margin-top: 8px; color: var(--muted); letter-spacing: .15em; }
+.back-link {
+  flex: none;
+  align-self: flex-start;
+  border: 1px solid #765247;
+  padding: 6px 12px;
+  text-decoration: none;
+}
+.back-link:hover { background: #39211d; }
+.timeline-instructions { margin: 9px var(--edge) 13px; font-size: 14px; color: var(--muted); }
+
+.timeline-scroll {
+  --column: clamp(257px, 25vw, 365px);
+  --lane: clamp(174px, 24vh, 235px);
+  --band: clamp(218px, 28vh, 262px);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  cursor: grab;
+  user-select: none;
+}
+.timeline-scroll::-webkit-scrollbar { display: none; }
+.timeline-scroll.dragging, .timeline-scroll.dragging button { cursor: grabbing; }
+.timeline-scroll:focus-visible { outline-offset: -3px; }
+.timeline-board { position: relative; width: max-content; }
+.timeline-curve {
+  position: absolute;
+  top: var(--lane);
+  left: 0;
+  width: 100%;
+  height: var(--band);
+  pointer-events: none;
+}
+.timeline-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--column);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--edge);
+  list-style: none;
+}
+.milestone {
+  --point-x: 43%;
+  --point-y: calc(var(--band) * .33);
+  display: grid;
+  grid-template-rows: var(--lane) var(--band) var(--lane);
+  position: relative;
+  min-width: 0;
+  padding: 0 clamp(15px, 2.25vw, 36px) 0 3px;
+}
+.milestone:nth-child(even) { --point-y: calc(var(--band) * .67); }
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: var(--point-x);
+  top: calc(var(--lane) + var(--point-y));
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--red);
+  background: var(--strip);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.milestone-date {
+  position: absolute;
+  left: var(--point-x);
+  top: calc(var(--lane) + var(--point-y));
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  align-items: baseline;
+  justify-content: center;
+  width: max-content;
+  max-width: 84%;
+  color: #f6e3c9;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+.milestone:nth-child(even) .milestone-date { transform: translate(-50%, 10px); }
+.date-year { font-size: clamp(42px, 5vw, 72px); letter-spacing: -.045em; }
+.date-era { font-size: clamp(32px, 4vw, 57px); letter-spacing: .025em; }
+.date-day { color: var(--red); font-size: clamp(17px, 2.1vw, 29px); }
+.milestone:last-child::before { background: var(--red); }
+
+.milestone-entry {
+  display: grid;
+  grid-template-columns: minmax(76px, .84fr) minmax(0, 1.45fr);
+  grid-row: 1;
+  align-items: start;
+  align-self: end;
+  gap: clamp(10px, 1.15vw, 16px);
+  padding-bottom: 16px;
+}
+.milestone:nth-child(even) .milestone-entry { grid-row: 3; align-self: start; padding: 16px 0 0; }
+.artifact-figure { min-width: 0; }
+.artifact-zoom {
+  display: block;
+  width: 100%;
+  height: clamp(93px, 16vh, 138px);
+  overflow: hidden;
+  padding: 3px;
+  border: 1px solid #997755;
+  background: #2a211a;
+}
+.artifact-zoom:hover { border-color: var(--red); background: #3a261e; }
+.artifact-zoom img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.artifact-figure figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.2; }
+.milestone-copy h2 { margin-bottom: 5px; font: clamp(18px, 1.85vw, 27px)/1.14 var(--font); text-wrap: balance; }
+.milestone-copy p { color: var(--muted); font-size: clamp(13px, 1.22vw, 17px); line-height: 1.52; }
+
+.swallow {
+  position: absolute;
+  left: var(--bird-x, 93%);
+  top: calc(var(--lane) + var(--bird-y, var(--band) * .5));
+  display: block;
+  width: 28%;
+  z-index: 0;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--bird-angle, 0deg));
+  pointer-events: none;
+}
+
+.timeline-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 13px;
+  align-items: start;
+  margin: 7px var(--edge) 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+.timeline-controls button {
+  width: 45px;
+  height: 39px;
+  border: 1px solid #785148;
+  background: #251916;
+  font-size: 23px;
+  line-height: 1;
+}
+.timeline-controls button:hover:not(:disabled) { background: #502923; }
+.timeline-controls button:disabled { opacity: .45; }
+.range-control { padding-top: 4px; }
+.range-control input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+}
+.range-control input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, var(--red) var(--progress), #4a3029 var(--progress));
+}
+.range-control input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 1px solid var(--paper);
+  background: var(--red);
+  transform: rotate(45deg);
+}
+.range-control input::-moz-range-track { height: 4px; background: #4a3029; }
+.range-control input::-moz-range-progress { height: 4px; background: var(--red); }
+.range-control input::-moz-range-thumb { width: 11px; height: 11px; border: 1px solid var(--paper); background: var(--red); }
+.range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+
+.timeline-detail {
+  position: fixed;
+  width: min(660px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px clamp(19px, 4vw, 35px);
+  border: 4px double #87483b;
+  color: #302017;
+  background: var(--mat);
+  color-scheme: light;
+}
+.timeline-detail::backdrop { background: #120c0bdb; }
+.detail-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  border: 1px solid #9a6b58;
+  background: transparent;
+  color: #6d2a23;
+  font-size: 24px;
+  line-height: 1;
+}
+.detail-date { color: #78352b; }
+.timeline-detail h2 { margin: 3px 30px 10px 0; font: clamp(26px, 4vw, 39px)/1.1 var(--font); }
+.timeline-detail figure { text-align: center; }
+.timeline-detail figure img { display: block; max-width: 100%; max-height: min(54vh, 475px); margin: 0 auto; object-fit: contain; }
+.timeline-detail figcaption { margin-top: 7px; color: #5d4334; font-size: 13px; }
+#detail-context { margin-top: 12px; }
+.detail-sources { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; color: #6d2a23; }
+
+@media (max-width: 640px) {
+  .timeline { padding-top: 17px; }
+  .timeline-header { align-items: start; padding-bottom: 12px; }
+  .timeline-header p { font-size: 14px; letter-spacing: .05em; }
+  .back-link { font-size: 13px; padding: 4px 7px; }
+  .timeline-scroll { --column: 255px; --lane: 157px; --band: 168px; }
+  .milestone { padding-right: 18px; }
+  .milestone-entry { grid-template-columns: minmax(72px, .8fr) minmax(0, 1.45fr); padding-bottom: 12px; }
+  .milestone:nth-child(even) .milestone-entry { padding-top: 12px; }
+  .artifact-zoom { height: 94px; }
+  .timeline-controls { gap: 9px; padding-top: 9px; }
+}

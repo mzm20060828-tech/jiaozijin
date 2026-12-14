@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252220">
+  <title>纸上千年 · 茶馆藏钞</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="exhibit">
+    <div class="archive-art" aria-hidden="true"></div>
+    <div class="exhibit-layout">
+      <div class="left-leaf">
+        <header class="masthead">
+          <span class="hall-seal" aria-hidden="true"><img src="assets/hall-seal.png" alt=""></span>
+          <div>
+            <h1>纸上千年</h1>
+            <p>从宋代交子到五套人民币</p>
+            <a class="timeline-entry" href="timeline.html">查看纸币时间轴 →</a>
+          </div>
+        </header>
+        <section class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <div>
+              <h2 id="catalog-title">纸币图鉴</h2>
+              <p id="catalog-hint">点开已收录的藏钞，查看票面和来历</p>
+            </div>
+            <div class="collection-progress">
+              <div><strong id="owned-count">0</strong><span id="catalog-count"></span></div>
+              <progress id="progress" value="0" aria-label="藏钞收录进度"></progress>
+            </div>
+          </div>
+          <a class="draw-jump" href="#draw-title">去抽卡 ↓</a>
+          <div id="catalog-groups"></div>
+          <button class="achievement" id="achievement" type="button" aria-disabled="true">
+            <span class="hall-seal achievement-seal" aria-hidden="true"><img src="assets/hall-seal.png" alt=""></span>
+            <span><strong>千年藏家</strong><small id="achievement-status">集齐整册后解锁</small></span>
+          </button>
+        </section>
+      </div>
+
+      <section class="draw-desk" aria-labelledby="draw-title">
+        <div class="draw-flight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="desk-heading">
+          <h2 id="draw-title" tabindex="-1">抽取藏钞</h2>
+          <span id="draw-total">已抽 0 张</span>
+        </div>
+        <div class="display-tray" id="display-tray">
+          <div class="card-stack" id="card-stack" aria-hidden="true">
+            <div class="card-back card-back-left"></div>
+            <div class="card-back card-back-right"></div>
+            <div class="card-back card-back-front">
+              <div class="engraving" id="engraving"></div>
+              <span class="hall-seal deck-seal"><img src="assets/hall-seal.png" alt=""></span>
+              <span class="deck-subtitle">纸上千年</span>
+            </div>
+          </div>
+          <button class="artifact-button" id="artifact-button" type="button" hidden aria-label="查看藏钞大图">
+            <img id="draw-image" alt="">
+            <span class="enlarge-label" aria-hidden="true">大图与来历</span>
+          </button>
+        </div>
+        <div class="result-note" id="result-note" aria-live="polite">
+          <span class="result-stamp" id="result-stamp" hidden></span>
+          <div class="result-copy">
+            <h3 id="result-title">翻开一张藏钞</h3>
+            <p id="result-caption">抽到的新卡会自动收录到图鉴。</p>
+          </div>
+        </div>
+        <div class="batch-results" id="batch-results" aria-label="本次抽卡结果" hidden></div>
+        <div class="draw-actions">
+          <button class="draw-primary" type="button" data-draw="1">抽一张</button>
+          <button class="draw-secondary" type="button" data-draw="5">连抽五张</button>
+        </div>
+        <p class="draw-rules">免费不限次。通常从全册等概率抽取，连续四张重复后，下一张随机抽出一张未收录的藏钞。</p>
+        <div class="reset-actions">
+          <button class="reset-button" id="reset-collection" type="button" aria-haspopup="dialog">清空重新抽</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <dialog class="paper-dialog" id="card-detail" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close-button" aria-label="关闭详情">×</button></form>
+    <div class="detail-meta" id="detail-meta"></div>
+    <h2 id="detail-title"></h2>
+    <figure>
+      <img id="detail-image" alt="">
+      <figcaption id="detail-credit"></figcaption>
+    </figure>
+    <p id="detail-history"></p>
+    <a id="detail-source" target="_blank" rel="noopener noreferrer">查看原始资料 ↗</a>
+  </dialog>
+
+  <dialog class="paper-dialog achievement-dialog" id="achievement-detail" aria-labelledby="achievement-title">
+    <form method="dialog"><button class="close-button" aria-label="关闭成就">×</button></form>
+    <div class="hall-seal achievement-seal" aria-hidden="true"><img src="assets/hall-seal.png" alt=""></div>
+    <h2 id="achievement-title">千年藏家</h2>
+    <p id="achievement-description"></p>
+    <form method="dialog"><button class="draw-primary">继续收藏</button></form>
+  </dialog>
+  <dialog class="paper-dialog reset-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">清空收藏？</h2>
+    <p id="reset-description">图鉴、抽卡次数和「千年藏家」成就将全部重置。</p>
+    <form class="draw-actions" id="reset-form" method="dialog">
+      <button class="draw-secondary" autofocus>取消</button>
+      <button class="draw-primary" value="reset">确认清空</button>
+    </form>
+  </dialog>
+</body>
+</html>

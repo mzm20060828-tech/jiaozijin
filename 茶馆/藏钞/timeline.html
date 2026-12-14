@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f0e">
+  <title>纸币时间轴 · 纸上千年</title>
+  <link rel="stylesheet" href="timeline.css">
+  <script src="catalog.js" defer></script>
+  <script src="timeline.js" defer></script>
+</head>
+<body>
+  <main class="timeline">
+    <header class="timeline-header">
+      <div>
+        <h1 id="timeline-title">纸币时间轴</h1>
+        <p>从北宋交子到第一套人民币</p>
+      </div>
+      <a class="back-link" href="index.html">返回藏钞</a>
+    </header>
+    <p class="timeline-instructions" id="timeline-instructions">左右拖动或滑动，点纸币图看大图。</p>
+    <section class="timeline-scroll" id="timeline-scroll" tabindex="0" aria-labelledby="timeline-title" aria-describedby="timeline-instructions">
+      <div class="timeline-board">
+        <canvas class="timeline-curve" id="timeline-curve" aria-hidden="true"></canvas>
+        <ol class="timeline-track" id="timeline-track"></ol>
+      </div>
+    </section>
+    <nav class="timeline-controls" aria-label="时间轴导航">
+      <button type="button" id="timeline-prev" aria-label="向左浏览" disabled>←</button>
+      <div class="range-control">
+        <input id="timeline-range" type="range" min="0" max="0" value="0" aria-label="时间轴位置">
+        <div class="range-labels" aria-hidden="true"><span>北宋交子</span><span>人民币诞生</span></div>
+      </div>
+      <button type="button" id="timeline-next" aria-label="向右浏览">→</button>
+    </nav>
+  </main>
+
+  <dialog id="timeline-detail" class="timeline-detail" aria-labelledby="detail-title">
+    <form method="dialog"><button class="detail-close" aria-label="关闭大图">×</button></form>
+    <p class="detail-date" id="detail-date"></p>
+    <h2 id="detail-title"></h2>
+    <figure>
+      <img id="detail-image" alt="">
+      <figcaption id="detail-caption"></figcaption>
+    </figure>
+    <p id="detail-context"></p>
+    <div class="detail-sources">
+      <a id="detail-history-source" target="_blank" rel="noopener noreferrer">史料出处 ↗</a>
+      <a id="detail-image-source" target="_blank" rel="noopener noreferrer">图片出处 ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>
